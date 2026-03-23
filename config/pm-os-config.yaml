@@ -1,18 +1,18 @@
 # PM Operating System — Configuration
-# Personalized for: (your name)
+# Personalized for: Principal PM, Salesforce Executive Tooling
 
 # --- Part 1: Identity & Role ---
 identity:
-  role: "Senior PM"
-  product: "(Your Product Name)"
-  product_type: "growth"
-  company: "(Your Company)"
+  role: "Principal PM"
+  product: "Executive Tooling"
+  product_type: "all"  # 0-1, growth, and platform
+  company: "Salesforce"
 
 # --- Part 2: Stakeholders ---
 stakeholders:
-  managers: ["(update with your manager)"]
-  vip_senders: ["(update with VIP names/handles)"]
-  org_structure: "(update: e.g., I report to Sarah, VP of Product)"
+  managers: ["Executive Leadership Team"]
+  vip_senders: ["Executive Leadership Team"]
+  org_structure: "Reports to / works closely with Executive Leadership Team"
 
 # --- Part 3: Goals (top 2-3) ---
 goals:
@@ -54,7 +54,7 @@ tools:
   amplitude: false
   mixpanel: false
   # CRM & Customer
-  salesforce: false
+  salesforce: true
   hubspot: false
   zendesk: false
   intercom: false
@@ -73,13 +73,13 @@ google_drive:
 
 # --- Part 8: Domain Context ---
 domain:
-  name: "(Your Product Name)"
-  knowledge_folder: "(your-product-name)"
-  customer_segments: ["(Segment 1)", "(Segment 2)", "(Segment 3)"]
-  key_metrics: ["(Metric 1)", "(Metric 2)", "(Metric 3)"]
-  competitors: ["(Competitor 1)", "(Competitor 2)", "(Competitor 3)"]
-  strategic_pillars: ["(Pillar 1)", "(Pillar 2)", "(Pillar 3)"]
-  product_principles: ["(Principle 1)", "(Principle 2)", "(Principle 3)"]
+  name: "Executive Tooling"
+  knowledge_folder: "executive-tooling"
+  customer_segments: ["C-Suite Executives", "Senior Leadership", "Executive Assistants"]
+  key_metrics: ["(Metric 1 — update)", "(Metric 2 — update)", "(Metric 3 — update)"]
+  competitors: ["(Competitor 1 — update)", "(Competitor 2 — update)"]
+  strategic_pillars: ["(Pillar 1 — update)", "(Pillar 2 — update)", "(Pillar 3 — update)"]
+  product_principles: ["Executive-grade reliability", "Simplicity for power users", "Insight-driven decision making"]
   strategic_framing:
     - "Connect all work to strategic pillars and quarterly goals"
     - "Frame problems from the customer's perspective first"
