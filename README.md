@@ -1,189 +1,211 @@
-# PM Operating System
+# Executive Tooling — PM Operating System
 
-A PM operating system that **accelerates product work** by giving LLMs **shared context**. It connects to where you work (Slack, Drive, Jira, Figma, Databricks, etc. via MCPs), includes PM skills (PRDs, strategy, launch, exec updates), and maintains a living context of your strategy and decisions — evolving into a **context graph** that compounds over time. Built on Cursor IDE.
+AI-powered PM toolkit for the **Salesforce Executive Tooling** team. Built on top of [PM-OS](https://github.com/Sach1ng/PM-operating-OS), personalized for our team's context, goals, and tools.
 
-**Created by [@Sach1ng](https://github.com/Sach1ng) and [@hardiktiwari](https://github.com/hardiktiwari)**
+Clone this repo and get Claude or Cursor acting as your PM Chief of Staff — with full context on our product, customers, goals, and workflows already loaded.
 
 ---
 
-## Quick start (self-serve onboarding)
+## What this gives you
 
-1. **Clone this repo**
+| | What it is | Examples |
+|---|---|---|
+| **Context** | Claude/Cursor knows our team, goals, tools, and customers | No need to explain what Executive Tooling is every time |
+| **Skills** | On-demand PM capabilities | Write a PRD, draft an exec update, design an experiment |
+| **Agents** | Specialized assistants for recurring workflows | Feedback analysis, weekly planning, strategy review |
+| **Knowledge base** | Our strategy, personas, and metrics in structured files | `knowledge/executive-tooling/` |
+| **Memory** | Accumulates decisions and context over time | Agents get smarter the more you use them |
+
+---
+
+## Getting started
+
+### Option A — Claude Code (recommended for non-Cursor users)
+
+1. **Clone the repo**
    ```bash
-   git clone https://github.com/Sach1ng/PM-operating-OS.git
+   git clone https://github.com/haveanicehouse/PM-operating-OS.git
    cd PM-operating-OS
    ```
 
-2. **Run onboarding** — Open the repo in Cursor, then in chat say: **"onboard"** or **"PM-OS setup"**. Answer the questions; the agent writes config and runs setup automatically. MCPs (tool connections) are the **last step** and **optional** — you can skip and add them later via Cursor Settings → Tools & MCP or the Cursor plugin marketplace.
-   - *Or* manually edit `config/pm-os-config.yaml` and run `./scripts/setup.sh --copy`
+2. **Open with Claude Code**
+   ```bash
+   claude .
+   ```
+   Claude automatically reads `CLAUDE.md` and loads full team context.
 
-3. **Restart Cursor** — Rules, skills, and agents will load from `~/.cursor/`.
+3. **Start working** — try any of these prompts:
+   - `"Write a PRD for [feature]"`
+   - `"Prioritize my action items"`
+   - `"Draft an exec update for this week"`
+   - `"Review this spec for strategic alignment"`
+   - `"Plan my week"`
 
----
+### Option B — Cursor IDE
 
-## What's included
+1. **Clone the repo**
+   ```bash
+   git clone https://github.com/haveanicehouse/PM-operating-OS.git
+   cd PM-operating-OS
+   ```
 
-| Type | What it is | How it's customized |
-|------|------------|---------------------|
-| **Rules** | Persistent guidance Cursor applies | Your product, role, org, deprioritization signals |
-| **Skills** | On-demand PM capabilities | Goals, VIPs, PRD template, expanded PM workflows |
-| **Agents** | Specialized assistants (feedback analysis, planning, strategy review, exec updates, retrospective) | Slack channel, Google docs, goals |
-| **Knowledge layer** | Strategy and domain context (personas, metrics, competitive landscape) | Customize in `knowledge/` |
-| **Memory** | Trajectory store — accumulated agent outputs, decision traces, knowledge snapshots | Builds automatically as you use agents |
+2. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
----
+3. **Run setup**
+   ```bash
+   ./scripts/setup.sh --copy
+   ```
+   This deploys skills, agents, and rules to `~/.cursor/`.
 
-## Structure (after onboarding)
+4. **Open in Cursor** and restart — context and skills load automatically.
 
-| Folder / file | Purpose |
-|---------------|---------|
-| **AGENTS.md** | Agent context and workspace memory for Cursor (PM Chief of Staff persona + Learned sections). Used only when this repo is open; see "How AGENTS.md works" at the bottom of the file. |
-| **.cursor/agents/** | Project-local onboarding agent (loaded when repo is open) |
-| **config/** | Your answers → `pm-os-config.yaml` |
-| **templates/** | Jinja2 templates for rules, agents, skills |
-| **scripts/** | `setup.sh` / `setup.py` — generates personalized files |
-| **output/** | Generated rules, agents, skills (gitignored) |
-| **skills/** | Source for prd-writer, working-backwards, and expanded PM skills |
-| **knowledge/** | Strategy docs (personas, metrics, competitive landscape) — used by agents and rules |
-| **memory/** | Context graph trajectory store — decision traces, agent outputs, knowledge snapshots |
-| **docs/agents.md** | Agent documentation (all agents, trigger phrases, requirements) |
-
----
-
-## Rules, skills, and agents — what's the difference?
-
-| | What it is | In plain terms |
-|---|------------|----------------|
-| **Rules** | Persistent guidance Cursor applies | How *you* work: standards, org context, prioritization |
-| **Skills** | On-demand "how-to" Cursor uses when the task fits | PM capabilities: PRDs, working backwards, prioritization |
-| **Agents** | Specialized assistants Cursor delegates to | Concrete tasks: feedback analysis, daily planning, strategy review |
+5. **Optional:** Connect MCPs (Slack, Google Drive, etc.) — see [MCP_SETUP.md](MCP_SETUP.md).
 
 ---
 
-## PM Workflows
+## This quarter's goals
 
-| Workflow | Skills |
-|----------|--------|
-| **Planning** | strategy-connector, working-backwards |
-| **Building** | prd-writer, one-pager, experiment-designer |
-| **Shipping** | launch-readiness, launch-post |
-| **Communicating** | exec-communicator, stakeholder-update |
-| **Learning** | experiment-writeup, feedback-analyzer |
-| **Operating** | weekly-planner, meeting-to-actions, action-item-prioritizer |
-| **Context graph** | decision-logger, what-if, knowledge-updater, retrospective |
+Claude and Cursor are aware of these. Reference them by name in any prompt.
+
+| # | Goal | What it is |
+|---|------|------------|
+| 1 | **Consumption Agent** | AI-powered consumption insights for executives |
+| 2 | **Product Funnel Tool** | End-to-end funnel visibility for leadership |
+| 3 | **Attrition Insights** | Predictive attrition signals for exec decision-making |
 
 ---
 
-## Knowledge Layer
+## Our team stack
 
-The `knowledge/` directory holds strategy and domain context that agents and rules reference:
-
-- **_template/** — Copy this folder and rename it for your domain (e.g., `my-product/`)
-- **examples/** — Fully worked-out examples using public investor data from **Spotify, Netflix, Shopify, and Uber** (SEC 10-Ks, earnings calls, investor presentations)
-
-**How to customize:** Edit the markdown files in `knowledge/` to reflect your product, team, and current strategy. Browse `knowledge/examples/` to see how real companies' strategy, segments, and metrics map to the template. The strategy-reviewer agent and domain context rule use this context automatically.
+| Category | Tools |
+|----------|-------|
+| Communication | Slack |
+| Documents | Google Drive |
+| Design | Figma |
+| Engineering | GitHub |
+| Docs / Wiki | Confluence / Notion |
+| CRM | Salesforce |
 
 ---
 
-## Context Graph — Memory Layer
+## Skills — what you can ask Claude/Cursor to do
 
-PM OS includes a **memory layer** that turns it from a static configuration system into a context graph where reasoning accumulates over time. Inspired by [context graph infrastructure](https://www.linkedin.com/pulse/how-do-you-build-context-graph-jaya-gupta-xicwe/) — the idea that the next wave of AI won't just store data, it will capture the *reasoning* that connects data to decisions.
+### Daily use
+| Prompt | What it does |
+|--------|-------------|
+| `"Prioritize my action items"` | Ranks tasks against our Q goals using RICE |
+| `"Turn these meeting notes into action items"` | Structured action items from raw notes |
+| `"Plan my week"` | Weekly plan grounded in goals and context |
+| `"Write this more clearly"` | Rewrites any PM artifact for clarity |
 
-### How it works
+### Building
+| Prompt | What it does |
+|--------|-------------|
+| `"Write a PRD for [feature]"` | Full PRD with problem, solution, metrics, risks |
+| `"Write a one-pager for [feature]"` | Lighter than a PRD, for quick alignment |
+| `"Work backwards from [customer outcome]"` | PR/FAQ and working-backwards doc |
+| `"Design an experiment for [hypothesis]"` | Experiment design with success criteria |
 
-Every agent **reads from memory before starting** (what happened last time, what trends are emerging) and **writes to memory after completing** (structured summary of findings). This creates three capabilities:
+### Communicating
+| Prompt | What it does |
+|--------|-------------|
+| `"Draft an exec update"` | BLUF-format leadership status update |
+| `"Write a stakeholder update"` | Concise update for cross-functional partners |
+| `"Draft a launch announcement"` | Slack-native launch post |
+| `"Is this launch-ready?"` | Launch checklist and go/no-go recommendation |
 
-| Capability | What it does | How |
-|------------|-------------|-----|
-| **Temporal awareness** | Agents know what happened before | Feedback analyzer in March knows what February found; weekly planner knows what got done vs. dropped |
-| **Cross-agent context** | Agents read each other's outputs | Exec update pulls from feedback, plans, decisions, and reviews — no manual stitching |
-| **Compounding intelligence** | Context gets richer over time | More runs → better trend detection, drift analysis, and simulation grounding |
+### Strategy
+| Prompt | What it does |
+|--------|-------------|
+| `"Connect this to our strategy"` | Maps work to pillars and Q goals |
+| `"Review this spec for strategic alignment"` | Scorecard against our strategy |
+| `"What if we [decision]?"` | Simulates impact using accumulated context |
+| `"Log this decision"` | Captures decision trace with rationale |
 
-### Memory structure
+### Learning
+| Prompt | What it does |
+|--------|-------------|
+| `"Analyze customer feedback"` | Themes and PM report from Slack feedback channel |
+| `"Write up this experiment"` | Structured experiment results and recommendation |
+| `"Run a retrospective"` | Surfaces patterns across memory (needs 5+ entries) |
+
+---
+
+## Knowledge base
+
+Our strategy and domain context lives in `knowledge/executive-tooling/`. Claude reads these automatically for roadmap and strategy questions.
+
+| File | What's in it |
+|------|-------------|
+| `key-resources.md` | Entry point — links to all other docs |
+| `strategy.md` | Strategic pillars, product bets, quarterly priorities |
+| `customer-segments.md` | Exec personas, pain points, jobs-to-be-done |
+| `metrics-and-targets.md` | Key metrics, definitions, and targets |
+| `competitive-landscape.md` | Positioning vs. alternatives |
+
+**Keep these updated** — the more current they are, the better Claude's output.
+
+---
+
+## Memory — context that compounds
+
+As you use agents, context accumulates in `memory/`. Agents read previous outputs before starting, so they get better over time.
 
 ```
 memory/
-├── decisions/            # Decision traces — the "why" behind key calls
-├── feedback/             # Feedback analyzer outputs over time
-├── weekly-plans/         # Weekly planner outputs
-├── strategy-reviews/     # Strategy reviewer scorecards
-├── exec-updates/         # Executive status updates
-└── knowledge-snapshots/  # Versioned snapshots for drift detection
+├── decisions/          # Key decisions and rationale
+├── feedback/           # Feedback analysis runs over time
+├── weekly-plans/       # Weekly plans (execution history)
+├── strategy-reviews/   # Strategy review scorecards
+└── exec-updates/       # Leadership status updates
 ```
 
-### Context graph skills and agents
-
-| Name | Type | What it does |
-|------|------|-------------|
-| **decision-logger** | Skill | Captures structured decision traces after key PM moments (PRD approvals, scope changes, launch/kill calls) |
-| **what-if** | Skill | Simulates impact of proposed decisions using accumulated context — strategy, past decisions, customer feedback, execution history |
-| **knowledge-updater** | Skill | Updates knowledge docs with automatic snapshotting for drift detection |
-| **retrospective** | Agent | Reads across all memory to surface patterns, strategy drift, execution velocity, and blind spots |
-
-### Getting started with memory
-
-Memory builds automatically as you use PM OS agents. To accelerate:
-
-1. **Log a few key decisions** — Say *"log this decision"* after your next prioritization call or PRD approval
-2. **Run feedback analysis** — Each run saves to memory, building a trend baseline
-3. **Plan your week** — Weekly plans accumulate, creating an execution history
-4. **Run a retrospective** — Say *"retrospective"* once you have 5+ memory entries to see patterns emerge
+**To get started:** After your next prioritization call or PRD approval, say `"log this decision"`. That kicks off the memory layer.
 
 ---
 
-## Manual setup (without the script)
+## Repo structure
 
-If you prefer not to run the setup script:
-
-- Edit `config/pm-os-config.yaml` with your answers
-- Copy `skills/` subfolders to `~/.cursor/skills/`
-- Edit templates in `templates/` and copy outputs to `~/.cursor/` (rules, agents)
-
----
-
-## Requirements
-
-**Required:**
-- **Cursor IDE** with MCP support
-- **Python 3** (for setup script; `pip install -r requirements.txt`)
-
-**Optional (for agents that connect to external tools):**
-- **Slack, Google Drive, GitHub, Figma** — Setup auto-generates `.cursor/mcp.json` for these. You just add your API keys. See [MCP_SETUP.md](MCP_SETUP.md).
-- **Jira, Linear, Notion, etc.** — Add via Cursor Settings → Tools & MCP (one-click from Marketplace).
-
-> **15+ skills work immediately without any MCP.** During onboarding, MCPs are the **last step** and **optional** — you can skip and connect them anytime yourself via Cursor Settings → Tools & MCP or the Cursor plugin marketplace. See [MCP_SETUP.md](MCP_SETUP.md).
+```
+PM-operating-OS/
+├── CLAUDE.md                        # Context for Claude Code (read automatically)
+├── AGENTS.md                        # Context for Cursor (read automatically)
+├── config/
+│   └── pm-os-config.yaml            # Team config — tools, goals, stakeholders
+├── knowledge/
+│   └── executive-tooling/           # Our strategy, personas, metrics, competitive landscape
+├── skills/                          # PM skill definitions
+├── templates/                       # Jinja2 templates for rules, agents, skills
+├── scripts/
+│   └── setup.sh                     # Generates and deploys personalized files
+├── memory/                          # Accumulated context (builds over time)
+├── docs/
+│   └── agents.md                    # Agent documentation and trigger phrases
+└── MCP_SETUP.md                     # How to connect Slack, Drive, GitHub, etc.
+```
 
 ---
 
-## Feedback Analyzer (Slack)
+## Keeping this repo current
 
-If you enabled the feedback analyzer:
+This repo works best when it reflects reality. A few habits:
 
-1. Configure **Slack MCP** in Cursor (Settings → MCP) with access to your feedback channel.
-2. In Cursor chat, say: *"Analyze feedback"*, *"Slack feedback analysis"*, or *"Customer feedback"*.
-3. The agent searches your configured channel, classifies feedback by theme, and returns a PM report.
-
-See [docs/agents.md](docs/agents.md) for details.
+- **After quarterly planning** — update `config/pm-os-config.yaml` goals and `knowledge/executive-tooling/strategy.md`
+- **After user research** — add key quotes and findings to `knowledge/executive-tooling/customer-segments.md`
+- **After a big decision** — say `"log this decision"` to save the rationale
+- **After metrics change** — update `knowledge/executive-tooling/metrics-and-targets.md`
 
 ---
-
-## Authors
-
-| | GitHub | Role |
-|---|---|---|
-| **Sachin** | [@Sach1ng](https://github.com/Sach1ng) | Co-creator | https://www.linkedin.com/in/sachinkgupta1
-| **Hardik** | [@hardiktiwari](https://github.com/hardiktiwari) | Co-creator |  https://www.linkedin.com/in/hardik-tiwari
 
 ## Contributing
 
-To add a new skill, create a folder in `skills/` with a `SKILL.md` following the existing format.
+- **Add a skill** — create a folder in `skills/` with a `SKILL.md` following the existing format
+- **Update knowledge** — edit files in `knowledge/executive-tooling/` and commit
+- **Add team context** — update `CLAUDE.md` under "Learned Workspace Facts" with new durable facts
 
 ---
 
-## Disclaimer
-
-*This is a personal project and is not affiliated with, endorsed by, or representative of any employer.*
-
-## License
-
-MIT — see [LICENSE](LICENSE) for details.
+*Built on [PM-OS](https://github.com/Sach1ng/PM-operating-OS) by [@Sach1ng](https://github.com/Sach1ng) and [@hardiktiwari](https://github.com/hardiktiwari). Personalized for the Salesforce Executive Tooling team.*
