@@ -1,32 +1,38 @@
 # PM Operating System — Configuration
 # Personalized for: Principal PM, Salesforce Executive Tooling
+# Team: PM + Eng + Design + Data
 
 # --- Part 1: Identity & Role ---
 identity:
   role: "Principal PM"
   product: "Executive Tooling"
-  product_type: "all"  # 0-1, growth, and platform
+  product_type: "all"  # spans 0-1, growth, and platform
   company: "Salesforce"
 
 # --- Part 2: Stakeholders ---
 stakeholders:
   managers: ["Executive Leadership Team"]
   vip_senders: ["Executive Leadership Team"]
-  org_structure: "Reports to / works closely with Executive Leadership Team"
+  org_structure: "Principal PM reporting to / working closely with Executive Leadership Team at Salesforce"
+  # TODO: Add specific names/Slack handles of your manager and key VIPs
+  # Example: managers: ["Sarah (sparker)", "Mike"]
 
-# --- Part 3: Goals (top 2-3) ---
+# --- Part 3: Goals (Q this quarter) ---
 goals:
-  - name: "(Goal 1 — update)"
-    metric: "(target metric)"
-    focus: "(focus areas)"
-  - name: "(Goal 2 — update)"
-    metric: "(target metric)"
-    focus: "(focus areas)"
+  - name: "Launch Consumption Agent"
+    metric: "(add target metric — e.g. adoption rate, # active users)"
+    focus: "0-1 launch, adoption, instrumentation"
+  - name: "Product Funnel Tool"
+    metric: "(add target metric — e.g. funnel conversion %, leads influenced)"
+    focus: "growth, conversion, exec visibility"
+  - name: "Attrition Insights"
+    metric: "(add target metric — e.g. churn reduction %, prediction accuracy)"
+    focus: "retention, data, exec decision support"
 
 # --- Part 4: Deprioritization ---
 deprioritize:
-  low_priority: ["(update: things to push to backlog)"]
-  never_prioritize: ["(update: things to delegate or ignore)"]
+  low_priority: ["(update: e.g. low-impact internal process work)"]
+  never_prioritize: ["(update: e.g. meetings without clear goal link)"]
 
 # --- Part 5: Tools ---
 tools:
@@ -36,15 +42,15 @@ tools:
   microsoft_teams: false
   # Documents & Knowledge
   google_drive: true
-  notion: false
-  confluence: false
+  notion: true          # Confluence / Notion enabled
+  confluence: true
   # Project Management
   jira: false
   linear: false
   asana: false
-  github: false
+  github: true          # Engineering coordination
   # Design
-  figma: false
+  figma: true           # Design reviews
   # Browser
   browser: true
   # Data & Analytics
@@ -54,41 +60,84 @@ tools:
   amplitude: false
   mixpanel: false
   # CRM & Customer
-  salesforce: true
+  salesforce: true      # Salesforce CRM
   hubspot: false
   zendesk: false
   intercom: false
 
 # --- Part 6: Slack ---
 slack:
-  feedback_channel: "#(update-your-feedback-channel)"
+  feedback_channel: "#(update: your product feedback channel)"
   feedback_channel_id: ""
   dm_recipient_id: ""
+  # TODO: Add your team's key Slack channels
+  # Example: team_channel: "#executive-tooling"
 
 # --- Part 7: Google Drive ---
 google_drive:
-  monday_planning_doc_id: ""
-  daily_standup_doc_id: ""
-  pmo_sheet_url: ""
+  monday_planning_doc_id: ""   # TODO: Add your weekly planning doc ID
+  daily_standup_doc_id: ""     # TODO: Add your standup doc ID
+  pmo_sheet_url: ""            # TODO: Add PMO tracker URL
 
 # --- Part 8: Domain Context ---
 domain:
   name: "Executive Tooling"
   knowledge_folder: "executive-tooling"
-  customer_segments: ["C-Suite Executives", "Senior Leadership", "Executive Assistants"]
-  key_metrics: ["(Metric 1 — update)", "(Metric 2 — update)", "(Metric 3 — update)"]
-  competitors: ["(Competitor 1 — update)", "(Competitor 2 — update)"]
-  strategic_pillars: ["(Pillar 1 — update)", "(Pillar 2 — update)", "(Pillar 3 — update)"]
-  product_principles: ["Executive-grade reliability", "Simplicity for power users", "Insight-driven decision making"]
+  customer_segments:
+    - "C-Suite Executives (CEO, CFO, CRO, CPO)"
+    - "Senior Leadership / VPs"
+    - "Executive Assistants and Chiefs of Staff"
+  key_metrics:
+    - "(update: e.g. Executive DAU/WAU)"
+    - "(update: e.g. Time-to-insight for exec users)"
+    - "(update: e.g. Exec NPS)"
+    - "(update: e.g. Consumption Agent adoption rate)"
+    - "(update: e.g. Attrition prediction accuracy)"
+  competitors:
+    - "(update: e.g. internal competing tools)"
+    - "(update: e.g. external competitors)"
+  strategic_pillars:
+    - "Consumption Agent — AI-powered consumption insights for executives"
+    - "Product Funnel Tool — end-to-end funnel visibility for leadership"
+    - "Attrition Insights — predictive attrition signals for exec decision-making"
+  product_principles:
+    - "Executive-grade reliability — zero tolerance for data errors at the top"
+    - "Insight over data — surface the 'so what', not just numbers"
+    - "Speed to decision — minimize time between question and answer"
+    - "Built for trust — execs must trust every number we show"
   strategic_framing:
-    - "Connect all work to strategic pillars and quarterly goals"
-    - "Frame problems from the customer's perspective first"
+    - "Connect all work to the three Q goals: Consumption Agent, Product Funnel, Attrition Insights"
+    - "Frame problems from the executive's perspective — what decision does this help them make?"
     - "Every feature should have a hypothesis and experiment plan"
-    - "Lead with customer impact, then business impact"
-  knowledge_docs: ["strategy.md", "customer-segments.md", "competitive-landscape.md"]
-  strategy_doc_url: ""
+    - "Lead with customer impact (exec outcomes), then business impact (revenue, retention)"
+  knowledge_docs:
+    - "strategy.md"
+    - "customer-segments.md"
+    - "competitive-landscape.md"
+    - "metrics-and-targets.md"
+  strategy_doc_url: ""  # TODO: Add link to your internal strategy doc if available
 
-# --- Part 9: Skills to include ---
+# --- Part 9: Team Structure ---
+# PM + Eng + Design + Data
+# Daily rhythm: standups, weekly planning, exec reviews/QBRs, design reviews
+team:
+  functions: ["PM", "Engineering", "Design", "Data"]
+  rituals:
+    - "Daily standups"
+    - "Weekly planning"
+    - "Exec reviews / QBRs"
+    - "Design reviews"
+  # TODO: Add team members and their roles/Slack handles
+  # Example:
+  # members:
+  #   - name: "Jane"
+  #     role: "Engineering Lead"
+  #     slack: "@jane"
+  #   - name: "Alex"
+  #     role: "Design Lead"
+  #     slack: "@alex"
+
+# --- Part 10: Skills to include ---
 skills:
   prd_writer: true
   working_backwards: true
@@ -111,7 +160,7 @@ skills:
   knowledge_updater: true
   continual_learning: true
 
-# --- Part 10: Agents to include ---
+# --- Part 11: Agents to include ---
 agents:
   feedback_analyzer: true
   weekly_planner: true
@@ -120,5 +169,5 @@ agents:
   # Context graph agents
   retrospective: true
 
-# --- Part 11: PRD template ---
+# --- Part 12: PRD template ---
 prd_template: "generic"
